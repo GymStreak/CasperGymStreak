@@ -60,11 +60,9 @@ function css(done) {
 
 function js(done) {
     pump([
-        src([
-            // pull in lib files first so our own code can depend on it
-            'assets/js/lib/*.js',
-            'assets/js/*.js'
-        ], {sourcemaps: true}),
+        // Gulp 5 no longer guarantees glob order. Load libraries first.
+        src('assets/js/lib/*.js', {sourcemaps: true}),
+        src('assets/js/*.js', {sourcemaps: true}),
         concat('casper.js'),
         uglify(),
         dest('assets/built/', {sourcemaps: '.'}),
@@ -83,7 +81,7 @@ function zipper(done) {
             '!yarn-error.log',
             '!yarn.lock',
             '!gulpfile.js'
-        ]),
+        ], {encoding: false}),
         zip(filename),
         dest('dist/')
     ], handleError(done));
