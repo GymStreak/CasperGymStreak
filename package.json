@@ -46,7 +46,8 @@
     "contributors": "https://github.com/TryGhost/Casper/graphs/contributors",
     "resolutions": {
         "**/undici/@fastify/busboy": "3.2.7",
-        "**/request/form-data": "2.5.7"
+        "**/request/form-data": "2.5.7",
+        "**/svgo/css-select": "7.0.0"
     },
     "devDependencies": {
         "@tryghost/release-utils": "0.8.1",
